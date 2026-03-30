@@ -1,0 +1,57 @@
+from enum import Enum
+
+class DataPeriod(Enum):
+    ONE_DAY = "1d"
+    FIVE_DAYS="5d"
+    ONE_MONTH = "1mo"
+    THREE_MONTHS ="3mo"
+    SIX_MONTHS ="6mo"
+    ONE_YEAR = "1y"
+    TWO_YEARS = "2y"
+    FIVE_YEARS = "5y"
+    TEN_YEARS = "10y"
+    YEAR_TO_DATE = "ytd"
+    MAX = "max"
+    
+    @classmethod
+    def default(cls):
+        return cls.ONE_YEAR.value
+
+class DataInterval(Enum):
+    ONE_MINUTE = "1m"
+    TWO_MINUTES = "2m"
+    FIVE_MINUTES = "5m"
+    FIFTEEN_MINUTES = "15m"
+    THIRTY_MINUTES = "30m"
+    SIXTY_MINUTES = "60m"
+    NINTY_MINUTES = "90m"
+    ONE_HOUR = "1h"
+    ONE_DAY = "1d"
+    FIVE_DAYS="5d"
+    ONE_WEEK = "1wk"
+    ONE_MONTH = "1mo"
+    THREE_MONTHS ="3mo"
+    
+    @classmethod
+    def default(cls):
+        return cls.ONE_DAY.value
+
+class MarketLocation(Enum):
+    US = "US"
+    GB = "GB"
+    ASIA = "ASIA"
+    EUROPE = "EUROPE"
+
+    @classmethod
+    def default(cls):
+        return cls.US.value
+
+class MarketType(Enum):
+    RATES = "RATES"
+    COMMODITIES = "COMMODITIES"
+    CURRENCIES = "CURRENCIES"
+    CRYPTOCURRENCIES = "CRYPTOCURRENCIES"
+
+    @classmethod
+    def default(cls):
+        return cls.RATES.value
