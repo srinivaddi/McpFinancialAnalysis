@@ -40,14 +40,14 @@ class FinancialsWrapper:
             raise ValueError(f"Error initializing Ticker '{symbol}': {e}")
 
     # Income Statement methods
-    def income_stmt(self, as_dict: bool = True, pretty: bool = False, freq: str = 'a') -> Any:
+    def income_stmt(self, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly') -> Any:
         """
         Get income statement (annual by default).
         
         Args:
             as_dict: Return as dict (default True)
             pretty: Pretty print output
-            freq: Frequency ('a' for annual, 'q' for quarterly)
+            freq: Frequency ('yearly', 'quarterly', 'trailing')
         """
         try:
             stmt = self.ticker.get_income_stmt(as_dict=as_dict, pretty=pretty, freq=freq)
@@ -75,14 +75,14 @@ class FinancialsWrapper:
             raise ValueError(f"Error getting TTM income statement: {e}")
 
     # Balance Sheet methods
-    def balance_sheet(self, as_dict: bool = True, pretty: bool = False, freq: str = 'a') -> Any:
+    def balance_sheet(self, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly') -> Any:
         """
         Get balance sheet (annual by default).
         
         Args:
             as_dict: Return as dict (default True)
             pretty: Pretty print output
-            freq: Frequency ('a' for annual, 'q' for quarterly)
+            freq: Frequency ('yearly', 'quarterly', 'trailing')
         """
         try:
             sheet = self.ticker.get_balance_sheet(as_dict=as_dict, pretty=pretty, freq=freq)
@@ -99,14 +99,14 @@ class FinancialsWrapper:
             raise ValueError(f"Error getting quarterly balance sheet: {e}")
 
     # Cash Flow methods
-    def cashflow(self, as_dict: bool = True, pretty: bool = False, freq: str = 'a') -> Any:
+    def cashflow(self, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly') -> Any:
         """
         Get cash flow statement (annual by default).
         
         Args:
             as_dict: Return as dict (default True)
             pretty: Pretty print output
-            freq: Frequency ('a' for annual, 'q' for quarterly)
+            freq: Frequency ('yearly', 'quarterly', 'trailing')
         """
         try:
             cf = self.ticker.get_cashflow(as_dict=as_dict, pretty=pretty, freq=freq)
@@ -131,13 +131,13 @@ class FinancialsWrapper:
             raise ValueError(f"Error getting TTM cashflow: {e}")
 
     # Earnings methods
-    def earnings(self, as_dict: bool = True, freq: str = 'a') -> Any:
+    def earnings(self, as_dict: bool = True, freq: str = 'yearly') -> Any:
         """
         Get earnings data.
         
         Args:
             as_dict: Return as dict (default True)
-            freq: Frequency ('a' for annual, 'q' for quarterly)
+            freq: Frequency ('yearly', 'quarterly', 'trailing')
         """
         try:
             earnings = self.ticker.get_earnings(as_dict=as_dict, freq=freq)
@@ -153,7 +153,7 @@ class FinancialsWrapper:
         except Exception as e:
             raise ValueError(f"Error getting quarterly earnings: {e}")
 
-    def earnings_dates(self, limit: Optional[int] = None, offset: int = 0) -> Any:
+    def earnings_dates(self, limit: Optional[int] = 5, offset: int = 0) -> Any:
         """
         Get earnings event dates.
         

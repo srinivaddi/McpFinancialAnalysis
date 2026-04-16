@@ -24,7 +24,7 @@ class AnalysisWrapper:
     - Holdings: insider transactions, major holders, institutional holders, etc.
     """
 
-    def __init__(self, ticker: str, session: Optional[Any] = None, timeout: int = 10):
+    def __init__(self, ticker: str, session: Optional[Any] = None, timeout: int = 100):
         """
         Initialize AnalysisWrapper with a ticker symbol.
         
@@ -35,7 +35,8 @@ class AnalysisWrapper:
         """
         self.ticker_symbol = ticker.upper()
         try:
-            self.ticker = yf.Ticker(ticker, session=session, timeout=timeout)
+            # self.ticker = yf.Ticker(ticker, session=session, timeout=timeout)
+            self.ticker = yf.Ticker(ticker, session=session)
         except Exception as e:
             raise ValueError(f"Error initializing Ticker '{ticker}': {e}")
 

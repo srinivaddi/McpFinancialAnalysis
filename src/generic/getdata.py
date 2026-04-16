@@ -134,7 +134,7 @@ class getdata(ABC):
 
     # Financials methods
     @abstractmethod
-    def get_income_stmt(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'a'):
+    def get_income_stmt(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly'):
         pass
 
     @abstractmethod
@@ -142,11 +142,11 @@ class getdata(ABC):
         pass
 
     @abstractmethod
-    def get_balance_sheet(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'a'):
+    def get_balance_sheet(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly'):
         pass
 
     @abstractmethod
-    def get_cashflow(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'a'):
+    def get_cashflow(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly'):
         pass
 
     @abstractmethod
@@ -162,7 +162,7 @@ class getdata(ABC):
         pass
 
     @abstractmethod
-    def get_earnings_financial_data(self, ticker, as_dict: bool = True, freq: str = 'a'):
+    def get_earnings_financial_data(self, ticker, as_dict: bool = True, freq: str = 'yearly'):
         pass
 
     @abstractmethod

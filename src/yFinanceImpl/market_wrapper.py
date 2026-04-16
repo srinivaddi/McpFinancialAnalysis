@@ -29,7 +29,7 @@ class MarketWrapper:
         'RATES', 'COMMODITIES', 'CURRENCIES', 'CRYPTOCURRENCIES'
     ]
 
-    def __init__(self, market: str, session: Optional[Any] = None, timeout: int = 10):
+    def __init__(self, market: str, session: Optional[Any] = None, timeout: int = 100):
         """
         Initialize MarketWrapper with a market name.
         

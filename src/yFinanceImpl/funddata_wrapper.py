@@ -26,7 +26,7 @@ class FundsDataWrapper:
     - Top holdings
     """
 
-    def __init__(self, ticker: str, session: Optional[Any] = None, timeout: int = 10):
+    def __init__(self, ticker: str, session: Optional[Any] = None, timeout: int = 100):
         """
         Initialize FundsDataWrapper with a ticker symbol.
         
@@ -37,7 +37,8 @@ class FundsDataWrapper:
         """
         self.ticker_symbol = ticker.upper()
         try:
-            self.ticker = yf.Ticker(ticker, session=session, timeout=timeout)
+            # self.ticker = yf.Ticker(ticker, session=session, timeout=timeout)
+            self.ticker = yf.Ticker(ticker, session=session)
         except Exception as e:
             raise ValueError(f"Error initializing Ticker '{ticker}': {e}")
 

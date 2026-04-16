@@ -110,16 +110,16 @@ class getyFinanceData(getdata):
         return CalendarWrapper(start=start, end=end).call(name, *args, **kwargs)
 
     # Financials methods
-    def get_income_stmt(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'a'):
+    def get_income_stmt(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly'):
         return FinancialsWrapper(ticker).income_stmt(as_dict=as_dict, pretty=pretty, freq=freq)
 
     def get_quarterly_balance_sheet(self, ticker, as_dict: bool = True):
         return FinancialsWrapper(ticker).quarterly_balance_sheet(as_dict=as_dict)
 
-    def get_balance_sheet(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'a'):
+    def get_balance_sheet(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly'):
         return FinancialsWrapper(ticker).balance_sheet(as_dict=as_dict, pretty=pretty, freq=freq)
 
-    def get_cashflow(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'a'):
+    def get_cashflow(self, ticker, as_dict: bool = True, pretty: bool = False, freq: str = 'yearly'):
         return FinancialsWrapper(ticker).cashflow(as_dict=as_dict, pretty=pretty, freq=freq)
 
     def get_quarterly_cashflow(self, ticker, as_dict: bool = True):
@@ -131,7 +131,7 @@ class getyFinanceData(getdata):
     def get_ttm_income_stmt(self, ticker):
         return FinancialsWrapper(ticker).ttm_income_stmt()
 
-    def get_earnings_financial_data(self, ticker, as_dict: bool = True, freq: str = 'a'):
+    def get_earnings_financial_data(self, ticker, as_dict: bool = True, freq: str = 'yearly'):
         return FinancialsWrapper(ticker).earnings(as_dict=as_dict, freq=freq)
 
     def get_quarterly_earnings(self, ticker, as_dict: bool = True):
